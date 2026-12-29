@@ -24,8 +24,8 @@ export default function Hero({ onOpenResume }) {
         <div className="hero-copy">
           <p className="hero-kicker reveal">Full-stack developer · IT student · Valenzuela, PH</p>
           <h1 className="reveal">Rafhael James Olayres</h1>
-          <p className="hero-lede reveal">I’m a full-stack developer and IT student building practical web, mobile, and AI-powered products.</p>
-          <p className="hero-secondary reveal">I’m completing a Full-stack Developer internship with the PNP Information Technology Management Office’s Special Project Management Team (SPMT) at Camp Crame, Quezon City, while studying BSIT at PLV.</p>
+          <p className="hero-lede reveal">I build practical web, mobile, and AI products that solve real workflow problems.</p>
+          <p className="hero-secondary reveal">I recently completed 486 hours as a full-stack developer intern with PNP ITMS, contributing to four systems across internship tracking, personnel, navigation, and assignment workflows. I’m studying BSIT at PLV.</p>
           <div className="text-links hero-links reveal" aria-label="Profile and portfolio links">
             <a href="https://github.com/olayresjames" target="_blank" rel="noreferrer">github ↗</a>
             <a href="https://linkedin.com/in/james-olayres-888721410" target="_blank" rel="noreferrer">linkedin ↗</a>
@@ -33,13 +33,13 @@ export default function Hero({ onOpenResume }) {
             <a href="#projects">projects ↗</a>
             <button className="text-button" type="button" onClick={onOpenResume}>résumé ↗</button>
           </div>
-          <p className="hero-availability reveal">Open to internships, freelance work, and thoughtful collaborations.</p>
+          <p className="hero-availability reveal">Open to full-stack roles, freelance projects, and thoughtful collaborations.</p>
         </div>
       </div>
-      <div className="hero-affiliations reveal" aria-label="Current work, education, and project experience">
+      <div className="hero-affiliations reveal" aria-label="Professional experience, education, and project experience">
         <a className="hero-affiliation" href="#experience">
           <span className="hero-affiliation-mark" aria-hidden="true">PNP</span>
-          <span><strong>PNP Information Technology Management Office</strong><small>SPMT internship · Full-stack Developer · current</small></span>
+          <span><strong>PNP Information Technology Management Service</strong><small>486-hour OJT · Full-stack Developer · completed Dec 2026</small></span>
         </a>
         <a className="hero-affiliation" href="#education">
           <span className="hero-affiliation-mark" aria-hidden="true">PLV</span>

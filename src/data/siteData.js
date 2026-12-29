@@ -307,14 +307,17 @@ export const skillGroups = [
 ];
 
 export const certifications = [
-  { title: 'AppBuildersPH Hackathon 2026', version: 'certificate', image: undefined, issuer: 'AppBuildersPH', certificatePreviewImage: '/resources/Certificates/APPBUILDERSPH%20HACKATHON%202026_SIGNED.png', certificateFile: '/resources/Certificates/James%20Olayres%20-%20Appbuilders%20PH%202026%20-%20Hackaton%20Certification-SIGNED.pdf', certificateFileAlt: 'Signed AppBuildersPH Hackathon 2026 certificate for James Olayres', certificateFileLabel: 'click to view ↗', certificateVerifyUrl: 'https://appbuildersph.com/hackathon/participants', certificateVerifyLabel: 'Verify with AppBuildersPH' },
+  { title: 'PNP ITMS Certificate of Appreciation', version: 'Dec 18, 2026', issuer: 'PNP ITMS', featuredOnHome: true, certificatePreviewImage: '/resources/Certificates/Cert_of_Appreciation_efa066bd_5cb9_40cd_a156_b32d5e38ce5c_1_page-0003.jpg', certificateFileAlt: 'PNP ITMS Certificate of Appreciation presented to Rafhael James DC. Olayres on December 18, 2026, recognizing contributions to four information systems and completion of 486 OJT hours' },
+  { title: 'Introduction to Linux (LFS101)', version: 'Dec 14, 2026', issuer: 'The Linux Foundation', featuredOnHome: true, certificatePreviewImage: '/resources/Certificates/linux-foundation-introduction-to-linux-lfs101.jpg', certificateFile: '/resources/Certificates/JAMES-OLAYRES-LINUX%20FOUNDATION%20CERTIFICATE.pdf', certificateFileAlt: 'The Linux Foundation Introduction to Linux (LFS101) certificate for James Olayres, completed December 14, 2026; certificate ID LF-lhwcwt6f6l', certificateFileLabel: 'Open certificate PDF' },
+  { title: 'PNP ITMS OJT Completion Certification', version: 'Dec 11, 2026', issuer: 'PNP ITMS', featuredOnHome: true, certificatePreviewImage: '/resources/Certificates/CERTIFICATE%20OF%20COMPLETION.png', certificateFileAlt: 'PNP ITMS certification that Rafhael James DC Olayres completed 486 hours of on-the-job training from July 7 to December 9, 2026' },
+  { title: 'AppBuildersPH Hackathon 2026', version: 'certificate', image: undefined, issuer: 'AppBuildersPH', featuredOnHome: true, certificatePreviewImage: '/resources/Certificates/APPBUILDERSPH%20HACKATHON%202026_SIGNED.png', certificateFile: '/resources/Certificates/James%20Olayres%20-%20Appbuilders%20PH%202026%20-%20Hackaton%20Certification-SIGNED.pdf', certificateFileAlt: 'Signed AppBuildersPH Hackathon 2026 certificate for James Olayres', certificateFileLabel: 'Open signed PDF', certificateVerifyUrl: 'https://appbuildersph.com/hackathon/participants', certificateVerifyLabel: 'Verify with AppBuildersPH' },
   ...[
-    ['Responsive Web Design', 'V8', '/resources/Certificates/Legacy Responsive Web Design v8.png', 'https://www.freecodecamp.org/certification/james-olayres/responsive-web-design'],
-    ['JavaScript Algorithms and Data Structures', 'V8', '/resources/Certificates/Legacy javasctipt algorithms and data structures v8.png', 'https://www.freecodecamp.org/certification/james-olayres/javascript-algorithms-and-data-structures-v8'],
+    ['Responsive Web Design', 'V8', '/resources/Certificates/Legacy Responsive Web Design v8.png', 'https://www.freecodecamp.org/certification/james-olayres/responsive-web-design', true],
+    ['JavaScript Algorithms and Data Structures', 'V8', '/resources/Certificates/Legacy javasctipt algorithms and data structures v8.png', 'https://www.freecodecamp.org/certification/james-olayres/javascript-algorithms-and-data-structures-v8', true],
     ['Front End Development Libraries', 'V8', '/resources/Certificates/frontend development libraries v8.png', 'https://www.freecodecamp.org/certification/james-olayres/front-end-development-libraries'],
     ['Scientific Computing with Python', 'V7', '/resources/Certificates/scientific computing with python.png', 'https://www.freecodecamp.org/certification/james-olayres/scientific-computing-with-python-v7'],
     ['JavaScript Algorithms and Data Structures', 'Legacy', '/resources/Certificates/Legacy javasctipt algorithms and data structures v7.png', 'https://www.freecodecamp.org/certification/james-olayres/javascript-algorithms-and-data-structures'],
-  ].map(([title, version, image, verify]) => ({ title, version, image, verify, issuer: 'freeCodeCamp' })),
+  ].map(([title, version, image, verify, featuredOnHome]) => ({ title, version, image, verify, featuredOnHome, issuer: 'freeCodeCamp' })),
 ];
 
 export function getCertificationPreview(certificate) {
@@ -327,7 +330,7 @@ export function getCertificationPreview(certificate) {
 
   if (certificate.certificateFile) {
     preview.fileHref = certificate.certificateFile;
-    preview.fileLabel = 'Open signed PDF';
+    preview.fileLabel = certificate.certificateFileLabel || 'Open certificate PDF';
   }
   if (verificationUrl) {
     preview.actionHref = verificationUrl;

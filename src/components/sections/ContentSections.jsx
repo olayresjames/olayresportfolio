@@ -68,12 +68,14 @@ export function Skills() {
 }
 
 export function Certifications({ onPreview }) {
+  const featuredCertifications = certifications.filter(certificate => certificate.featuredOnHome);
+
   return (
     <section id="certifications" className="editorial-section">
-      <div className="section-header reveal"><h2>07 — certifications</h2><AppLink to="/certifications">all certifications →</AppLink></div>
-      <p className="section-intro reveal">Verified credentials in software development and a certificate from AppBuildersPH Hackathon 2026.</p>
+      <div className="section-header reveal"><h2>07 — certifications</h2><AppLink to="/certifications">all {certifications.length} certificates →</AppLink></div>
+      <p className="section-intro reveal">Featured credentials from PNP ITMS, The Linux Foundation, AppBuildersPH, and freeCodeCamp.</p>
       <div className="certification-grid reveal">
-        {certifications.slice(0, 3).map(certificate => (
+        {featuredCertifications.map(certificate => (
           <div
             className="certification-card certification-card--preview"
             key={`${certificate.title}-${certificate.version}`}

@@ -52,7 +52,7 @@ export default function CertificationsPage() {
 
   usePageMeta({
     title: 'Certifications | Rafhael James Olayres',
-    description: 'Verified software development credentials and a 2026 hackathon certificate earned by Rafhael James Olayres.',
+    description: 'Certificates and credentials in software development, Linux, internship training, and hackathons.',
     path: '/certifications',
   });
 
@@ -66,18 +66,18 @@ export default function CertificationsPage() {
       <main id="certifications-page" className="certifications-page">
         <div className="halftone certifications-page-halftone" aria-hidden="true" />
         <header className="certifications-page-header">
-          <p className="section-heading">verified credentials</p>
+          <p className="section-heading">certificates &amp; credentials</p>
           <h1>certifications</h1>
-          <p>Software development credentials and a 2026 hackathon certificate, with verification links to their sources.</p>
+          <p>Certificates in software development and Linux, plus PNP ITMS internship recognition and hackathon credentials.</p>
         </header>
-        <p className="certification-category">AppBuildersPH</p>
-        <div className="certification-page-deck">
-          {certifications.filter(certificate => certificate.issuer === 'AppBuildersPH').map(certificate => <CertificationCard key={`${certificate.title}-${certificate.version}`} certificate={certificate} onPreview={setPreview} />)}
-        </div>
-        <p className="certification-category">freeCodeCamp</p>
-        <div className="certification-page-deck">
-          {certifications.filter(certificate => certificate.issuer === 'freeCodeCamp').map(certificate => <CertificationCard key={`${certificate.title}-${certificate.version}`} certificate={certificate} onPreview={setPreview} />)}
-        </div>
+        {[...new Set(certifications.map(certificate => certificate.issuer))].map(issuer => (
+          <section key={issuer} aria-label={`${issuer} certifications`}>
+            <p className="certification-category">{issuer}</p>
+            <div className="certification-page-deck">
+              {certifications.filter(certificate => certificate.issuer === issuer).map(certificate => <CertificationCard key={`${certificate.title}-${certificate.version}`} certificate={certificate} onPreview={setPreview} />)}
+            </div>
+          </section>
+        ))}
         <section className="awards-section" aria-labelledby="awards-heading">
           <p className="certification-category" id="awards-heading">awards & recognition</p>
           <div className="awards-grid">
