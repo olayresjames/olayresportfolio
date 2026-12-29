@@ -69,36 +69,60 @@ export function Skills() {
 
 export function Certifications({ onPreview }) {
   const featuredCertifications = certifications.filter(certificate => certificate.featuredOnHome);
+  const primaryCertifications = featuredCertifications.filter(certificate => certificate.homeTier === 'primary');
+  const supportingCertifications = featuredCertifications.filter(certificate => certificate.homeTier === 'supporting');
+
+  const renderCertificateCard = (certificate, tier) => {
+    return (
+      <div
+        className={`certification-card certification-card--preview certification-card--${tier}`}
+        key={`${certificate.title}-${certificate.version}`}
+        role="button"
+        tabIndex={0}
+        aria-label={`View ${certificate.title} certificate`}
+        onClick={() => onPreview(getCertificationPreview(certificate))}
+        onKeyDown={event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onPreview(getCertificationPreview(certificate));
+          }
+        }}
+      >
+        <div className="certification-icon" aria-hidden="true">{certificate.homeMark || (certificate.issuer === 'freeCodeCamp' ? 'fcc' : certificate.issuer.slice(0, 2).toUpperCase())}</div>
+        <div className="certification-card-copy">
+          <span className="certification-card-label">{certificate.homeLabel || certificate.issuer}</span>
+          <h3>{certificate.title}</h3>
+          <p>{certificate.issuer}</p>
+          <span className="certification-version">{certificate.version}</span>
+          <span className="certification-card-open">preview certificate <span aria-hidden="true">↗</span></span>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <section id="certifications" className="editorial-section">
       <div className="section-header reveal"><h2>07 — certifications</h2><AppLink to="/certifications">all {certifications.length} certificates →</AppLink></div>
-      <p className="section-intro reveal">Featured credentials from PNP ITMS, The Linux Foundation, AppBuildersPH, and freeCodeCamp.</p>
-      <div className="certification-grid reveal">
-        {featuredCertifications.map(certificate => (
-          <div
-            className="certification-card certification-card--preview"
-            key={`${certificate.title}-${certificate.version}`}
-            role="button"
-            tabIndex={0}
-            aria-label={`View ${certificate.title} certificate`}
-            onClick={() => onPreview(getCertificationPreview(certificate))}
-            onKeyDown={event => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                onPreview(getCertificationPreview(certificate));
-              }
-            }}
-          >
-            <div className="certification-icon" aria-hidden="true">{certificate.mark || (certificate.issuer === 'freeCodeCamp' ? 'fcc' : certificate.issuer.slice(0, 2).toUpperCase())}</div>
-            <h3>{certificate.title}</h3>
-            <p>{certificate.issuer}</p>
-            <span className="certification-version">{certificate.version}</span>
-            <div className="certification-actions">
-              <span>click to view ↗</span>
-            </div>
+      <p className="section-intro reveal">A few credentials across internship work, technical training, and team achievement.</p>
+      <div className="certification-preview-groups reveal">
+        <div className="certification-preview-group" role="group" aria-labelledby="certification-featured-heading">
+          <div className="certification-group-heading">
+            <h3 id="certification-featured-heading">Featured credentials</h3>
+            <span>recognition · technical training · hackathon</span>
           </div>
-        ))}
+          <div className="certification-grid certification-grid--featured">
+            {primaryCertifications.map(certificate => renderCertificateCard(certificate, 'featured'))}
+          </div>
+        </div>
+        <div className="certification-preview-group" role="group" aria-labelledby="certification-more-heading">
+          <div className="certification-group-heading">
+            <h3 id="certification-more-heading">Also featured</h3>
+            <span>internship proof · courses</span>
+          </div>
+          <div className="certification-grid certification-grid--supporting">
+            {supportingCertifications.map(certificate => renderCertificateCard(certificate, 'supporting'))}
+          </div>
+        </div>
       </div>
     </section>
   );

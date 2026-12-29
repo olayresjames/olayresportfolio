@@ -1,7 +1,7 @@
 import { projects } from '../../data/siteData';
 
 export default function Hero({ onOpenResume }) {
-  const shippedProjectCount = projects.length;
+  const featuredProjectCount = projects.length;
   const portraits = [
     ['/resources/id-picture-v2.png', '/resources/id-picture-v2.webp', '/resources/id-picture-v2-800.webp', 'Black shirt portrait of Rafhael James Olayres'],
     ['/resources/hero-portrait-black-cutout.png', '/resources/hero-portrait-black-cutout.webp', '/resources/hero-portrait-black-cutout-800.webp', 'Black shirt portrait of Rafhael James Olayres'],
@@ -25,7 +25,7 @@ export default function Hero({ onOpenResume }) {
           <p className="hero-kicker reveal">Full-stack developer · IT student · Valenzuela, PH</p>
           <h1 className="reveal">Rafhael James Olayres</h1>
           <p className="hero-lede reveal">I build practical web, mobile, and AI products that solve real workflow problems.</p>
-          <p className="hero-secondary reveal">I recently completed 486 hours as a full-stack developer intern with PNP ITMS, contributing to four systems across internship tracking, personnel, navigation, and assignment workflows. I’m studying BSIT at PLV.</p>
+          <p className="hero-secondary reveal">I recently completed 486 hours as a full-stack developer intern with PNP ITMS, contributing to four systems across internship tracking, personnel, navigation, and assignment workflows.</p>
           <div className="text-links hero-links reveal" aria-label="Profile and portfolio links">
             <a href="https://github.com/olayresjames" target="_blank" rel="noreferrer">github ↗</a>
             <a href="https://linkedin.com/in/james-olayres-888721410" target="_blank" rel="noreferrer">linkedin ↗</a>
@@ -39,7 +39,7 @@ export default function Hero({ onOpenResume }) {
       <div className="hero-affiliations reveal" aria-label="Professional experience, education, and project experience">
         <a className="hero-affiliation" href="#experience">
           <span className="hero-affiliation-mark" aria-hidden="true">PNP</span>
-          <span><strong>PNP Information Technology Management Service</strong><small>486-hour OJT · Full-stack Developer · completed Dec 2026</small></span>
+          <span><strong>PNP Information Technology Management Service</strong><small>Full-stack Developer · internship completed Dec 2026</small></span>
         </a>
         <a className="hero-affiliation" href="#education">
           <span className="hero-affiliation-mark" aria-hidden="true">PLV</span>
@@ -51,7 +51,7 @@ export default function Hero({ onOpenResume }) {
         </a>
       </div>
       <dl className="stats-row reveal">
-        <div><dt>Projects shipped</dt><dd>{String(shippedProjectCount).padStart(2, '0')}</dd></div>
+        <div><dt>Projects featured</dt><dd>{String(featuredProjectCount).padStart(2, '0')}</dd></div>
         <div><dt>Independent development since</dt><dd>2023</dd></div>
         <div><dt>Based in</dt><dd>Valenzuela, PH</dd></div>
       </dl>
